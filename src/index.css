@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #0058ba;
+  --color-primary-dim: #004da4;
+  --color-primary-container: #6c9fff;
+  
+  --color-secondary: #0f6b00;
+  --color-secondary-container: #2ff801;
+  
+  --color-surface: #f5f6f7;
+  --color-surface-container-low: #eff1f2;
+  --color-surface-container-highest: #dadddf;
+  --color-on-surface: #2c2f30;
+  --color-on-surface-variant: #595c5d;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-headline;
+  }
+}
+
+.glass-nav {
+  @apply backdrop-blur-xl bg-surface/70 sticky top-0 z-50 border-b border-black/5;
+}
+
+.dna-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
+
+.grid-pattern {
+  background-image: radial-gradient(circle, #757778 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.05;
+}
+
+.kinetic-text {
+  letter-spacing: -0.04em;
+}
