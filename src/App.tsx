@@ -27,13 +27,14 @@ import {
   Printer,
   Camera
 } from 'lucide-react';
+import caseImage from './assets/digital_twin_ecosystem.png';
 
 // --- Types ---
 type View = 'home' | 'task-detail';
 
 // --- Components ---
 
-const Navbar = ({ onViewChange, currentView, onRegister }: { onViewChange: (v: View) => void, currentView: View, onRegister: () => void }) => (
+const Navbar = ({ onViewChange, currentView }: { onViewChange: (v: View) => void, currentView: View }) => (
   <nav className="glass-nav">
     <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
       <div 
@@ -60,14 +61,159 @@ const Navbar = ({ onViewChange, currentView, onRegister }: { onViewChange: (v: V
           </button>
         ))}
       </div>
-      <button 
-        onClick={onRegister}
-        className="bg-primary text-white px-6 py-2 rounded-xl font-bold hover:scale-105 transition-all shadow-lg active:scale-95"
-      >
-        Register Now
-      </button>
     </div>
   </nav>
+);
+
+const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => (
+  <AnimatePresence>
+    {isOpen && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        />
+        <motion.div 
+          initial={{ scale: 0.9, opacity: 0, y: 20 }}
+          animate={{ scale: 1, opacity: 1, y: 0 }}
+          exit={{ scale: 0.9, opacity: 0, y: 20 }}
+          className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl relative z-10 overflow-hidden"
+        >
+          <div className="dna-gradient h-2 w-full" />
+          <div className="p-8 md:p-10 max-h-[85vh] overflow-y-auto custom-scrollbar">
+            <h2 className="text-3xl font-bold mb-2">立即报名</h2>
+            <p className="text-on-surface-variant mb-8 text-sm">请填写参赛队伍详细信息。我们将对您的信息严格保密。</p>
+            
+            <form className="space-y-8" onSubmit={(e) => { e.preventDefault(); alert('报名系统维护中，请将以上信息发送至邮箱：1649307936@qq.com'); onClose(); }}>
+              {/* 队伍与学校 */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-primary flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-primary rounded-full" /> 队伍与学校
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold ml-1 text-on-surface-variant">学校名字</label>
+                    <input type="text" required className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="请输入学校全称" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold ml-1 text-on-surface-variant">队伍名字</label>
+                    <input type="text" required className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="请输入队伍名称" />
+                  </div>
+                </div>
+              </div>
+
+              {/* 指导老师 */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-secondary flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-secondary rounded-full" /> 指导老师
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="md:col-span-2 space-y-1.5">
+                    <label className="text-xs font-bold ml-1 text-on-surface-variant">指导老师名字</label>
+                    <input type="text" required className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="请输入姓名" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold ml-1 text-on-surface-variant">指导老师联系电话</label>
+                    <input type="tel" required className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="请输入手机号" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold ml-1 text-on-surface-variant">指导老师联系邮箱</label>
+                    <input type="email" required className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="your@email.com" />
+                  </div>
+                </div>
+              </div>
+
+              {/* 参赛队员 */}
+              <div className="space-y-6">
+                <h3 className="text-lg font-bold text-primary flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-primary rounded-full" /> 参赛队员
+                </h3>
+                
+                {/* 队员 1 */}
+                <div className="p-4 bg-surface-container-low rounded-2xl border border-black/5 space-y-4">
+                  <p className="font-bold text-sm text-primary">队员 1</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">姓名</label>
+                      <input type="text" required className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">性别</label>
+                      <select required className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">请选择</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">年级</label>
+                      <input type="text" required className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="如：初一" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">学籍副号</label>
+                      <input type="text" required className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* 队员 2 */}
+                <div className="p-4 bg-surface-container-low rounded-2xl border border-black/5 space-y-4">
+                  <p className="font-bold text-sm text-primary">队员 2</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">姓名</label>
+                      <input type="text" className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">性别</label>
+                      <select className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">请选择</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">年级</label>
+                      <input type="text" className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-bold ml-1 text-on-surface-variant">学籍副号</label>
+                      <input type="text" className="w-full bg-white border border-black/5 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* 队员 3-10 */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold ml-1 text-on-surface-variant">参赛队员 3-10 (如有)</label>
+                  <textarea 
+                    className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all min-h-[100px]" 
+                    placeholder="请输入队员姓名、性别、年级及学籍副号，每行一位队员。"
+                  />
+                </div>
+              </div>
+              
+              <button 
+                type="submit"
+                className="w-full dna-gradient text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98]"
+              >
+                提交报名申请
+              </button>
+            </form>
+          </div>
+          <button 
+            onClick={onClose}
+            className="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors bg-white/80 p-1 rounded-full backdrop-blur-sm z-20"
+          >
+            <ArrowLeft className="rotate-90 md:rotate-0" size={24} />
+          </button>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
 );
 
 const Hero = ({ onExplore, onRegister }: { onExplore: () => void, onRegister: () => void }) => (
@@ -105,32 +251,15 @@ const Hero = ({ onExplore, onRegister }: { onExplore: () => void, onRegister: ()
           </button>
           <button 
             onClick={onRegister}
-            className="bg-white text-primary border-2 border-primary/20 px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/5 transition-all"
+            className="bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-low transition-all border border-primary/20 flex items-center gap-2 shadow-sm"
           >
-            立即报名
+            立即报名 <User size={20} />
           </button>
         </div>
       </motion.div>
     </div>
 
-    <div className="absolute bottom-0 left-0 w-full bg-surface-container-low/50 backdrop-blur-md py-8 border-t border-black/5">
-      <div className="max-w-7xl mx-auto px-6 flex justify-around items-center text-center">
-        <div>
-          <div className="text-2xl font-bold text-primary">50,000+</div>
-          <div className="text-[10px] uppercase tracking-widest text-on-surface-variant">参与人次</div>
-        </div>
-        <div className="w-px h-8 bg-on-surface-variant/20" />
-        <div>
-          <div className="text-2xl font-bold text-secondary">100+</div>
-          <div className="text-[10px] uppercase tracking-widest text-on-surface-variant">重点实验室</div>
-        </div>
-        <div className="w-px h-8 bg-on-surface-variant/20" />
-        <div>
-          <div className="text-2xl font-bold text-primary">¥2M</div>
-          <div className="text-[10px] uppercase tracking-widest text-on-surface-variant">科研孵化基金</div>
-        </div>
-      </div>
-    </div>
+
   </section>
 );
 
@@ -377,7 +506,7 @@ const Timeline = () => (
   </section>
 );
 
-const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: () => void }) => (
+const TaskDetail = ({ onBack }: { onBack: () => void }) => (
   <motion.div 
     initial={{ opacity: 0, x: 20 }}
     animate={{ opacity: 1, x: 0 }}
@@ -392,12 +521,6 @@ const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: ()
         >
           <ArrowLeft size={20} /> 返回首页
         </button>
-        <button 
-          onClick={onRegister}
-          className="bg-primary text-white px-6 py-2 rounded-xl font-bold shadow-lg hover:scale-105 transition-all"
-        >
-          立即报名
-        </button>
       </div>
 
       <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-black/5">
@@ -406,15 +529,15 @@ const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: ()
             <span className="bg-primary/10 text-primary font-bold px-4 py-1 rounded-full text-xs uppercase tracking-widest mb-4 inline-block">
               Task Theme 2026
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">构建微观世界的“数字孪生”</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">构建生命系统的数字孪生</h1>
             <p className="text-lg text-on-surface-variant leading-relaxed mb-8">
-              本次赛题要求参赛者选取一个特定的生物学过程（如：细胞分裂、光合作用、或特定蛋白质的合成），利用AI算法构建其动态数字模型。
+              参赛者聚焦选定区域，完成全景生态普查、微观影像计划、3D造物工坊、物种解码实验等任务，最终通过“线下实体沙盘+线上数字系统”相结合的方式，立体展示该区域生态从宏观生物到微观基因的“数字孪生体”，实现物理生态与数字空间的深度融合与互动。
             </p>
           </div>
           <div className="w-full md:w-80 aspect-square bg-surface-container-low rounded-2xl overflow-hidden relative group">
             <img 
-              src="https://images.unsplash.com/photo-1532187875605-1ef1c017094d?auto=format&fit=crop&w=800&q=80" 
-              alt="Microscope view" 
+              src={caseImage} 
+              alt="Digital Twin Ecosystem" 
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               referrerPolicy="no-referrer"
             />
@@ -424,41 +547,111 @@ const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: ()
 
         <div className="grid md:grid-cols-2 gap-12">
           <div className="space-y-8">
-            <section>
-              <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <Cpu className="text-primary" size={24} /> 任务要求
+            <section className="bg-surface-container-low p-6 rounded-2xl border border-black/5">
+              <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-primary">
+                <Microscope size={24} /> 赛题详情
               </h3>
-              <ul className="space-y-3 text-on-surface-variant">
-                <li className="flex gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                  <span>数据采集：收集或模拟目标生物过程的基础参数。</span>
-                </li>
-                <li className="flex gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                  <span>模型构建：使用Python或专用仿真工具建立数学模型。</span>
-                </li>
-                <li className="flex gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                  <span>AI优化：引入机器学习算法预测不同变量下的系统演化。</span>
-                </li>
-                <li className="flex gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                  <span>可视化：将抽象数据转化为直观的3D或2D动态演示。</span>
-                </li>
+              <p className="text-sm text-on-surface-variant font-medium mb-4">中学生聚焦选定区域，完成以下任务：</p>
+              
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <h4 className="font-bold text-secondary text-sm flex items-center gap-2">
+                    基础模块
+                  </h4>
+                  <ul className="space-y-1.5 pl-2">
+                    <li className="flex gap-2 text-xs text-on-surface-variant">
+                      <div className="w-1 h-1 rounded-full bg-secondary mt-1.5 shrink-0" />
+                      <span>(1)全景生态普查：系统记录选定区域内的植物、动物与微生物；</span>
+                    </li>
+                    <li className="flex gap-2 text-xs text-on-surface-variant">
+                      <div className="w-1 h-1 rounded-full bg-secondary mt-1.5 shrink-0" />
+                      <span>(2)微观影像计划：把“看不见的生态”变成看得见的美图。</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-bold text-primary text-sm flex items-center gap-2">
+                    进阶模块
+                  </h4>
+                  <ul className="space-y-1.5 pl-2">
+                    <li className="flex gap-2 text-xs text-on-surface-variant">
+                      <div className="w-1 h-1 rounded-full bg-primary mt-1.5 shrink-0" />
+                      <span>(1)3D造物工坊：打印当地特色动植物模型或关键器官结构；</span>
+                    </li>
+                    <li className="flex gap-2 text-xs text-on-surface-variant">
+                      <div className="w-1 h-1 rounded-full bg-primary mt-1.5 shrink-0" />
+                      <span>(2)物种解码实验：借助宏基因组测序，揭示土壤微生物的多样性密码。</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-4 border-t border-black/10">
+                <p className="text-[11px] text-secondary font-bold italic">
+                  备注： 参赛队伍仅需完成基础模块即可视为完赛；进阶模块为选拔项，供有余力的队伍挑战。
+                </p>
+              </div>
+              
+              <p className="mt-4 text-[11px] text-on-surface-variant leading-relaxed">
+                最终通过“线下实体+线上数字系统”相结合的方式，立体展示该区域生态从宏观生物到微观基因的“数字孪生体”，实现物理生态与数字空间的深度融合与互动。
+              </p>
+            </section>
+
+            <section className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+              <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-primary">
+                <FileEdit size={24} /> 作品要求
+              </h3>
+              <ul className="space-y-3 pl-2">
+                {[
+                  "1）作品提交信息表（学校名+队伍名）",
+                  "2）附件1：植物/动物照片",
+                  "3）附件2：微观摄影照片（植物/动物器官或微生物显微照片）",
+                  "4）附件3：3D模型文件以及3D打印实物照片（主视图、俯视图、侧视图）；",
+                  "5）附件4：环境宏基因组分析报告：参赛队伍需按照报告模板，提交包含采样地点信息、实验过程及结果分析和解读的赛事报告；"
+                ].map((text, i) => (
+                  <li key={i} className="flex gap-2 text-xs text-on-surface-variant leading-relaxed">
+                    <div className="w-1 h-1 rounded-full bg-primary mt-1.5 shrink-0" />
+                    <span>{text}</span>
+                  </li>
+                ))}
               </ul>
+              <div className="mt-6 p-4 bg-white rounded-xl border border-primary/10">
+                <h4 className="font-bold text-sm mb-2">作品提交</h4>
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  将上述5个材料以“学术大赛+学校名+队伍名” 命名 .zip格式于8月20日23:59:59前发送至<span className="text-primary font-bold">1649307936@qq.com</span>。
+                </p>
+              </div>
             </section>
 
             <section>
               <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <Globe className="text-secondary" size={24} /> 参与方式
+                <Globe className="text-secondary" size={24} /> 参赛资格与报名须知
               </h3>
-              <div className="bg-surface-container-low p-6 rounded-2xl">
-                <p className="text-sm text-on-surface-variant leading-relaxed">
-                  1. 组队报名（2-4人/组）<br/>
-                  2. 提交项目计划书（含选题背景与技术路线）<br/>
-                  3. 参加线上技术工作坊<br/>
-                  4. 提交最终模型文件与演示视频
-                </p>
+              <div className="bg-surface-container-low p-6 rounded-2xl space-y-4">
+                <div>
+                  <h4 className="font-bold text-sm text-secondary mb-1">学籍要求</h4>
+                  <p className="text-xs text-on-surface-variant leading-relaxed">
+                    上海市所有中学在籍学生均可报名。不限学校类型、年级及学生年龄。
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-secondary mb-1">报名分类</h4>
+                  <div className="space-y-2">
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      <span className="font-bold text-primary">公费名额：</span>经区级审核并公示后的资助队伍即视为报名成功，参赛费用由官方全额承担。
+                    </p>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      <span className="font-bold text-primary">自费名额：</span>未入选资助名单的队伍仍可参赛。请带队老师联系周老师（邮箱：1649307936@qq.com）申请自由报名通道，费用自理。
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-secondary mb-1">资助名额</h4>
+                  <p className="text-xs text-on-surface-variant leading-relaxed">
+                    由上海市教师教育学院审批，各区择优资助 1-2 支队伍。
+                  </p>
+                </div>
               </div>
             </section>
           </div>
@@ -470,10 +663,10 @@ const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: ()
               </h3>
               <div className="space-y-6">
                 {[
-                  { label: '科学准确性', val: '30%', desc: '模型是否符合已知生物学规律' },
-                  { label: '算法创新性', val: '30%', desc: 'AI模型的架构设计与优化效率' },
-                  { label: '可视化效果', val: '20%', desc: '演示是否直观、具有美感' },
-                  { label: '社会影响力', val: '20%', desc: '项目的潜在应用价值' }
+                  { label: '科学性', val: '30%', desc: '评价项目的科学研究价值与准确度' },
+                  { label: '创新性', val: '30%', desc: '评价项目的创新思维与方法' },
+                  { label: '可视化效果', val: '20%', desc: '评价项目的展示效果与交互体验' },
+                  { label: '汇报的逻辑性和专业性', val: '20%', desc: '评价团队在汇报中的逻辑表达与专业素养' }
                 ].map((item) => (
                   <div key={item.label}>
                     <div className="flex justify-between mb-1">
@@ -491,10 +684,11 @@ const TaskDetail = ({ onBack, onRegister }: { onBack: () => void, onRegister: ()
 
             <section>
               <h3 className="text-xl font-bold mb-4">注意事项</h3>
-              <div className="text-sm text-on-surface-variant space-y-2">
-                <p>• 所有引用数据需注明来源。</p>
-                <p>• 鼓励使用开源工具，但核心算法需为原创。</p>
-                <p>• 决赛需携带模型源代码进行现场答辩。</p>
+              <div className="text-sm text-on-surface-variant space-y-4">
+                <p>1、参赛队伍需严格遵守大赛规则和相关法律法规，确保参赛作品的原创性和数据真实性，如发现抄袭、造假等行为，将立即取消参赛资格，维护赛事学术权威性。</p>
+                <p>2、大赛主办方有权对参赛作品进行展示、宣传等用途，但充分尊重参赛队伍的知识产权。本次活动的相关课程、资源、成果、集锦等拟在 “上海智慧教育平台· 微校” 展示。</p>
+                <p>3、参赛队伍在比赛过程中需高度注意安全，严格遵守实验室操作规程和相关安全规定。如因参赛队伍自身原因导致安全事故，责任自负，保障赛事安全、顺利进行。</p>
+                <p>4、大赛的最终解释权归大赛主办方所有。</p>
               </div>
             </section>
           </div>
@@ -520,22 +714,18 @@ const Footer = () => (
         <h4 className="font-bold text-lg">联系我们</h4>
         <div className="space-y-3 text-sm text-on-surface-variant">
           <div className="flex items-center gap-3">
-            <Mail size={16} className="text-primary" /> contact@biotwin-sh.org
+            <Mail size={16} className="text-primary" /> 1649307936@qq.com
           </div>
           <div className="flex items-center gap-3">
-            <Phone size={16} className="text-primary" /> 021-6432-XXXX
-          </div>
-          <div className="flex items-center gap-3">
-            <MapPin size={16} className="text-primary" /> 上海市徐汇区桂林路100号
+            <MapPin size={16} className="text-primary" /> 上海市徐汇区桂林路120号
           </div>
         </div>
       </div>
 
       <div className="space-y-4">
         <h4 className="font-bold text-lg">主办单位</h4>
-        <p className="text-sm text-on-surface-variant">
-          上海市教师教育学院<br/>
-          C-STEM 上海办公室
+        <p className="text-sm text-on-surface-variant font-medium">
+          上海市教师教育学院（上海市教育委员会教学研究室）
         </p>
         <div className="flex gap-4 pt-4">
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-black/5">
@@ -555,7 +745,6 @@ const Footer = () => (
 
 export default function App() {
   const [view, setView] = useState<View>('home');
-
   const [showRegister, setShowRegister] = useState(false);
 
   // Scroll to top on view change
@@ -565,7 +754,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar onViewChange={setView} currentView={view} onRegister={() => setShowRegister(true)} />
+      <Navbar onViewChange={setView} currentView={view} />
       
       <main className="flex-grow">
         <AnimatePresence mode="wait">
@@ -614,63 +803,14 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              <TaskDetail onBack={() => setView('home')} onRegister={() => setShowRegister(true)} />
+              <TaskDetail onBack={() => setView('home')} />
             </motion.div>
           )}
         </AnimatePresence>
       </main>
 
       <Footer />
-
-      {/* Registration Modal */}
-      <AnimatePresence>
-        {showRegister && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowRegister(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-2 dna-gradient" />
-              <h3 className="text-2xl font-bold mb-2">参赛报名</h3>
-              <p className="text-on-surface-variant text-sm mb-6">请填写以下信息完成预报名，我们将尽快与您联系。</p>
-              
-              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setShowRegister(false); alert('报名成功！我们的工作人员将尽快联系您。'); }}>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">姓名</label>
-                  <input required type="text" className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="请输入您的姓名" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">学校</label>
-                  <input required type="text" className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="请输入您的学校" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1">联系电话</label>
-                  <input required type="tel" className="w-full bg-surface-container-low border border-black/5 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="请输入您的电话" />
-                </div>
-                <button type="submit" className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all mt-4">
-                  提交报名
-                </button>
-              </form>
-              
-              <button 
-                onClick={() => setShowRegister(false)}
-                className="w-full text-center text-sm text-on-surface-variant mt-4 hover:text-primary transition-colors"
-              >
-                稍后再说
-              </button>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <RegisterModal isOpen={showRegister} onClose={() => setShowRegister(false)} />
     </div>
   );
 }
